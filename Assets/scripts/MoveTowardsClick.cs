@@ -14,7 +14,7 @@ public class MoveTowardsClick : MonoBehaviour
     [SerializeField]
     float WalkSpeed = 1;
 
-    private Vector3 targetPosition= new Vector3(0,0,0);
+    private Vector3 targetPosition = new Vector3(0, -1, 0);
 
     void Start()
     {
@@ -35,7 +35,7 @@ public class MoveTowardsClick : MonoBehaviour
                 
                 var newAttack = Instantiate(attack, transform.position, Quaternion.identity);
                 newAttack.transform.position = hit.point;
-                targetPosition = new Vector3(newAttack.transform.position.x, newAttack.transform.position.y, newAttack.transform.position.z);
+                targetPosition = new Vector3(newAttack.transform.position.x, this.transform.position.y, newAttack.transform.position.z);
                 
 
                 
