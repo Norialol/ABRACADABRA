@@ -5,6 +5,9 @@ TagManager:
   serializedVersion: 3
   tags:
   - cubo1
+  - 1
+  - 2
+  - 3
   layers:
   - Default
   - TransparentFX
