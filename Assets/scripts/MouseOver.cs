@@ -10,7 +10,7 @@ public class MouseOver : MonoBehaviour
     void OnMouseOver()
     {
         Debug.Log("Mouse is over ");
-        gameObject.GetComponent<Material>();
+        gameObject.GetComponent<MeshRenderer>().material = hovermat;
     }
 
     private void OnMouseDown()
@@ -22,5 +22,6 @@ public class MouseOver : MonoBehaviour
     void OnMouseExit()
     {
         Debug.Log("Mouse is no longer over");
+        gameObject.GetComponent<MeshRenderer>().material = defaultmat;
     }
 }

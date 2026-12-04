@@ -36,6 +36,12 @@ public class MoveTowardsClick : MonoBehaviour
                 var newAttack = Instantiate(attack, transform.position, Quaternion.identity);
                 newAttack.transform.position = hit.point;
                 targetPosition = new Vector3(newAttack.transform.position.x, this.transform.position.y, newAttack.transform.position.z);
+                Destroy(newAttack);
+                if (hit.collider.tag == "cubo1")
+                {
+                    targetPosition = new Vector3(-1.35f, -1, -1.03f);
+                    Destroy(newAttack);
+                }
                 
 
                 
