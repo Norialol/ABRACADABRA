@@ -637,7 +637,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c849cfd8ae9ba674e80250b682c8c0d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerPrefab: {fileID: 8482327244019230085, guid: 7bd124d495d83d249a48b3c3dbf4e802, type: 3}
+  playerPrefab: {fileID: 8521903408576438057, guid: b61fd67ddde004b49825fc0e40fba12e, type: 3}
   playerName: Conejo
 --- !u!4 &1397644377
 Transform:

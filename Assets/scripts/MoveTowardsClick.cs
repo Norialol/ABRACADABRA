@@ -14,10 +14,16 @@ public class MoveTowardsClick : MonoBehaviour
     [SerializeField]
     float WalkSpeed = 1;
 
+    [SerializeField]
+    float groundY = 0f;
+
     private Vector3 targetPosition = new Vector3(0, -1, 0);
+    private float fixedY;
 
     void Start()
     {
+       fixedY = transform.position.y;
+        targetPosition = new Vector3(transform.position.x, fixedY, transform.position.z);
         attackAction.action.performed += OnAttackAction;
 
     }
@@ -35,12 +41,17 @@ public class MoveTowardsClick : MonoBehaviour
                 
                 var newAttack = Instantiate(attack, transform.position, Quaternion.identity);
                 newAttack.transform.position = hit.point;
-                targetPosition = new Vector3(newAttack.transform.position.x, this.transform.position.y, newAttack.transform.position.z);
+                targetPosition = new Vector3(newAttack.transform.position.x, fixedY, newAttack.transform.position.z);
                 Destroy(newAttack);
                 if (hit.collider.tag == "cubo1")
                 {
-                    targetPosition = new Vector3(-1.35f, -1, -1.03f);
+                    targetPosition = new Vector3(-1.35f, fixedY, -1.03f);
                     Destroy(newAttack);
+                }
+
+                if (targetPosition != transform.position)
+                {
+                    transform.LookAt(targetPosition);
                 }
                 
 
