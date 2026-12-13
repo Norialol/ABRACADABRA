@@ -20,11 +20,15 @@ public class MoveTowardsClick : MonoBehaviour
     private Vector3 targetPosition = new Vector3(0, -1, 0);
     private float fixedY;
 
+    Animator animator;
+
     void Start()
     {
        fixedY = transform.position.y;
         targetPosition = new Vector3(transform.position.x, fixedY, transform.position.z);
         attackAction.action.performed += OnAttackAction;
+
+        animator = GetComponent<Animator>();
 
     }
 
@@ -45,13 +49,18 @@ public class MoveTowardsClick : MonoBehaviour
                 Destroy(newAttack);
                 if (hit.collider.tag == "cubo1")
                 {
-                    targetPosition = new Vector3(-1.35f, fixedY, -1.03f);
+                    targetPosition = new Vector3(0f, fixedY,0f);
                     Destroy(newAttack);
+                    
                 }
 
                 if (targetPosition != transform.position)
                 {
                     transform.LookAt(targetPosition);
+                    if (animator != null)
+                    {
+                        animator.SetBool("IsWalking", true);
+                    }
                 }
                 
 
@@ -64,15 +73,24 @@ public class MoveTowardsClick : MonoBehaviour
     void Update()
     {
 
+       
+
+
         if (GameManager.Instance.PlayerInstance != null)
         {
 
             GameObject player = GameManager.Instance.PlayerInstance;
 
             transform.position = Vector3.MoveTowards(transform.position, targetPosition, WalkSpeed * Time.deltaTime);
-
+            
+            if (transform.position == targetPosition && animator != null)
+        {
+            animator.SetBool("IsWalking", false);
+        }
 
         }
+
+        
     }
 
 }
