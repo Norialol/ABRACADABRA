@@ -5,9 +5,21 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/MovetoClick.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/loading.unity
+    guid: 32791d578cf43cf4494905440a4c1b16
+  - enabled: 1
+    path: Assets/Scenes/BOCA.unity
+    guid: 9203383d6920ab2409c809f7c506dd21
+  - enabled: 1
+    path: Assets/Scenes/win.unity
+    guid: 9b42529dea3b456408a7760fb2bcc395
+  - enabled: 1
+    path: Assets/Scenes/lose.unity
+    guid: b8d83e91b66e04f4bb4c8fcd26e5e208
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

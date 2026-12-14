@@ -5,12 +5,16 @@ public class MouseOver : MonoBehaviour
 
     public Material defaultmat;
     public Material hovermat;
+    public GameObject imagenAlRecolectar;
     
     public bool recollect ;
 
     private int movimientosObjetivo;
     private int movimientosRealizados;
     private bool completado;
+
+    [SerializeField] private AudioSource audioAlRomperDiente;
+    [SerializeField] private AudioSource audioAlSacarDiente;
 
     void Awake()
     {
@@ -28,6 +32,10 @@ public class MouseOver : MonoBehaviour
     private void OnMouseDown()
     {
         Debug.Log("Click");
+        if (audioAlRomperDiente != null)
+        {
+            audioAlRomperDiente.Play();
+        }
 
         if (completado==true)
         {
@@ -43,8 +51,22 @@ public class MouseOver : MonoBehaviour
             completado = true;
             if (recollect==true)
             {
+                if (audioAlSacarDiente != null)
+                {
+                    audioAlSacarDiente.Play();
+                }
+
                 Debug.Log("Recolectada y destruida");
+                GameManager.Instance.RegistrarRecoleccion(imagenAlRecolectar);
                 Destroy(gameObject);
+            }
+            else
+            {
+                
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.IniciarCuentaAtras();
+                }
             }
 
             
